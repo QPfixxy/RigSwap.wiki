@@ -2,7 +2,7 @@
 
 ## Download (recommended)
 
-Every release has ready-made packages on the [Releases page](https://github.com/QPfixxy/RigSwap/releases). The first release is coming soon; until then, [install from source](#install-from-source).
+Every release has ready-made packages on the [Releases page](https://github.com/QPfixxy/RigSwap/releases). The current release is **2.0.0a1**, an alpha.
 
 ### Windows
 
