@@ -23,6 +23,23 @@ ruff check .
 
 CI runs the tests and lint on Windows and Ubuntu with Python 3.11 and 3.13.
 
+## Building installers
+
+```bash
+pip install -e ".[build]"
+```
+
+- **Windows**: `powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1 -Arch x64` (or `arm64`). Needs [Inno Setup 6](https://jrsoftware.org/isinfo.php). Output: `dist\RigSwap-<version>-windows-<arch>-setup.exe`.
+- **Linux**: `packaging/linux/build-appimage.sh`. Output: `dist/RigSwap-<version>-linux-<arch>.AppImage`.
+
+Both use PyInstaller (`packaging/pyinstaller/rigswap.spec`), which builds two programs in one folder: `RigSwap` (the app) and `rigswap-cli` (the command line; not `rigswap`, because Windows file names ignore case).
+
+### Releases
+
+1. Set the version in `src/rigswap/__init__.py` (e.g. `2.1.0`, or `2.1.0a1` for a pre-release).
+2. Commit, then tag and push: `git tag v2.1.0 && git push origin v2.1.0`.
+3. GitHub Actions builds Windows x64/ARM64 and Linux x86_64/aarch64 and creates a **draft** release. Check it, then press **Publish**.
+
 ## Code layout
 
 ```
@@ -40,10 +57,12 @@ src/rigswap/
     auto.py        automatic switching (rules, settling, waiting for games)
     autostart.py   starting at login
     processes.py   is a game running?
+    instance.py    lets the Windows installer see that RigSwap is running
   hardware/        GPUs, power and displays (windows.py, linux.py)
   launchers/       Epic, GOG, Game Bar (windows.py), Heroic, Lutris (linux.py)
   gui/             PySide6 app
   cli.py           the rigswap command
+packaging/         PyInstaller spec, Windows installer, AppImage
 tests/
 ```
 
